@@ -56,7 +56,7 @@ export function LoginForm() {
           variant: 'destructive',
           title: 'Unauthorized Domain',
           description:
-            "This app's domain is not authorized for authentication. Please add it in your Firebase console's Authentication settings.",
+            `This app's domain (${window.location.hostname}) is not authorized for authentication. Please go to the Firebase console and add it to the list of authorized domains in the Authentication > Settings page.`,
         });
       } else {
         console.error('Error signing in with Google: ', error);

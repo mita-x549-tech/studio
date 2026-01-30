@@ -21,6 +21,72 @@
         }
       },
       "required": ["displayName", "email"]
+    },
+    "Roadmap": {
+      "title": "Farming Roadmap",
+      "description": "A personalized farming roadmap for a specific crop.",
+      "type": "object",
+      "properties": {
+        "cropName": {
+          "type": "string",
+          "description": "The name of the crop."
+        },
+        "plotSize": {
+          "type": "string",
+          "description": "The size of the farming plot."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location for farming."
+        },
+        "roadmap": {
+          "type": "array",
+          "description": "A full, step-by-step roadmap for the crop lifecycle.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dayStart": {
+                "type": "number"
+              },
+              "dayEnd": {
+                "type": "number"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the roadmap was created."
+        }
+      },
+      "required": [
+        "cropName",
+        "plotSize",
+        "location",
+        "roadmap",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -32,6 +98,12 @@
         "$ref": "#/entities/UserProfile"
       },
       "description": "User profile information."
+    },
+    "/users/{userId}/roadmaps/{roadmapId}": {
+      "schema": {
+        "$ref": "#/entities/Roadmap"
+      },
+      "description": "A user's saved farming roadmaps."
     }
   }
 }

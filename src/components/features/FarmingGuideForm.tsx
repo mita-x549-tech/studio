@@ -7,8 +7,9 @@ import * as z from 'zod';
 import {
   generateFarmingRoadmap,
   type FarmingRoadmapOutput,
+  FarmingRoadmapInput,
 } from '@/ai/flows/farming-roadmap';
-
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -16,6 +17,9 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Map, Tractor, Leaf, Droplets, Shield, Sun } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { useUser, useFirestore } from '@/firebase';
+import { saveRoadmap } from '@/lib/firebase/firestore';
+
 
 const formSchema = z.object({
   cropName: z.string().min(1, 'Crop name is required.'),
@@ -40,6 +44,8 @@ export function FarmingGuideForm() {
   const [roadmap, setRoadmap] = useState<FarmingRoadmapOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const { user } = useUser();
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -56,6 +62,15 @@ export function FarmingGuideForm() {
     try {
       const result = await generateFarmingRoadmap(values);
       setRoadmap(result);
+
+      if (user && firestore) {
+        saveRoadmap(firestore, user.uid, values, result);
+        toast({
+          title: "Roadmap Saved!",
+          description: "Your new farming roadmap has been saved to your list.",
+        });
+      }
+
     } catch (error) {
       console.error('Error generating roadmap:', error);
       toast({
@@ -127,6 +142,18 @@ export function FarmingGuideForm() {
           </Form>
         </CardContent>
       </Card>
+      
+      {!user && !isLoading && (
+        <Card className="mt-8">
+            <CardContent className="pt-6">
+                <div className="text-center">
+                    <p>
+                        <Link href="/login" className="underline font-bold">Log in</Link> or <Link href="/login" className="underline font-bold">Sign up</Link> to save your generated roadmaps.
+                    </p>
+                </div>
+            </CardContent>
+        </Card>
+      )}
 
       {isLoading && (
         <div className="mt-8 text-center">

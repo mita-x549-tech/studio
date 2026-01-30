@@ -14,7 +14,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { signOut } from '@/lib/firebase/auth';
 import { useAuth } from '@/firebase';
-import { LogOut, User as UserIcon } from 'lucide-react';
+import { LogOut, User as UserIcon, Map } from 'lucide-react';
 
 export function AuthButton() {
   const { user, loading } = useUser();
@@ -61,6 +61,13 @@ export function AuthButton() {
             </p>
           </div>
         </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href="/my-roadmaps">
+            <Map className="mr-2 h-4 w-4" />
+            <span>My Roadmaps</span>
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleSignOut}>
           <LogOut className="mr-2 h-4 w-4" />

@@ -77,15 +77,26 @@ export default function Home() {
             KishaanGuide provides smart, data-driven insights to help you grow
             more, save more, and thrive.
           </p>
-          <Button
-            asChild
-            size="lg"
-            className="mt-8"
-          >
-            <Link href="#features">
-              Explore Features <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 mt-8">
+            <Button
+              asChild
+              size="lg"
+            >
+              <Link href="/crop-advisor">
+                Start Farming <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white text-white bg-transparent hover:bg-white hover:text-accent-foreground"
+            >
+              <Link href="#features">
+                Explore Features
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
 

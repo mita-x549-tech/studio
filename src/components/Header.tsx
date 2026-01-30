@@ -1,6 +1,5 @@
 import { Logo } from './Logo';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
+import { AuthButton } from '@/components/auth/AuthButton';
 
 export default function Header() {
   return (
@@ -8,9 +7,7 @@ export default function Header() {
       <div className="container mx-auto flex h-16 max-w-screen-2xl items-center justify-between">
         <Logo />
         <nav>
-          <Button asChild>
-            <Link href="/login">Login</Link>
-          </Button>
+          <AuthButton />
         </nav>
       </div>
     </header>

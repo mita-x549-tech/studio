@@ -5,6 +5,7 @@ import { useAuth } from '@/firebase';
 import { signInWithGoogle } from '@/lib/firebase/auth';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { FirebaseError } from 'firebase/app';
 
 function GoogleIcon(props: React.ComponentProps<'svg'>) {
   return (
@@ -42,19 +43,29 @@ export function LoginForm() {
 
   const handleSignIn = async () => {
     if (!auth) return;
-    const user = await signInWithGoogle(auth);
-    if (user) {
+    try {
+      const user = await signInWithGoogle(auth);
       toast({
         title: 'Login Successful',
         description: `Welcome back, ${user.displayName}!`,
       });
       router.push('/');
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Login Failed',
-        description: 'Could not sign in with Google. Please try again.',
-      });
+    } catch (error) {
+      if (error instanceof FirebaseError && error.code === 'auth/unauthorized-domain') {
+        toast({
+          variant: 'destructive',
+          title: 'Unauthorized Domain',
+          description:
+            "This app's domain is not authorized for authentication. Please add it in your Firebase console's Authentication settings.",
+        });
+      } else {
+        console.error('Error signing in with Google: ', error);
+        toast({
+          variant: 'destructive',
+          title: 'Login Failed',
+          description: 'Could not sign in with Google. Please try again.',
+        });
+      }
     }
   };
 

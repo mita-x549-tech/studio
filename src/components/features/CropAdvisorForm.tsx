@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Seedling, Droplets, Recycle, Tractor } from 'lucide-react';
+import { Loader2, Sprout, Droplets, Recycle, Tractor } from 'lucide-react';
 
 const formSchema = z.object({
   crop: z.string().min(1, 'Crop is required.'),
@@ -57,7 +57,7 @@ export function CropAdvisorForm() {
   }
   
   const recommendationCards = [
-    { title: 'Sowing', icon: <Seedling className="h-6 w-6" />, content: recommendations?.sowingRecommendations },
+    { title: 'Sowing', icon: <Sprout className="h-6 w-6" />, content: recommendations?.sowingRecommendations },
     { title: 'Fertilizer', icon: <Recycle className="h-6 w-6" />, content: recommendations?.fertilizerRecommendations },
     { title: 'Irrigation', icon: <Droplets className="h-6 w-6" />, content: recommendations?.irrigationRecommendations },
     { title: 'Harvest Care', icon: <Tractor className="h-6 w-6" />, content: recommendations?.harvestCareRecommendations },

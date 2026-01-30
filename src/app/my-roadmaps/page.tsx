@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { useUser, useFirestore, useCollection } from '@/firebase';
 import { collection, query, orderBy, DocumentData } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ArrowLeft, PlusCircle } from 'lucide-react';
+import { ArrowLeft, PlusCircle, ArrowRight } from 'lucide-react';
 import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
 
@@ -25,16 +25,21 @@ function RoadmapCard({ roadmap }: { roadmap: Roadmap }) {
     const createdAtDate = roadmap.createdAt ? new Date(roadmap.createdAt.seconds * 1000) : new Date();
 
     return (
-        <Card>
+        <Card className="h-full flex flex-col group-hover:border-primary transition-all duration-300 group-hover:shadow-lg">
             <CardHeader>
                 <CardTitle>{roadmap.cropName}</CardTitle>
                 <CardDescription>{roadmap.location}</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex-grow">
                 <p className="text-sm text-muted-foreground">
                     Created on {format(createdAtDate, "PPP")}
                 </p>
             </CardContent>
+            <CardFooter>
+                <div className="w-full flex justify-end">
+                    <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                </div>
+            </CardFooter>
         </Card>
     )
 }
@@ -107,7 +112,9 @@ export default function MyRoadmapsPage() {
             {!roadmapsLoading && roadmaps && roadmaps.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {roadmaps.map(roadmap => (
-                        <RoadmapCard key={roadmap.id} roadmap={roadmap} />
+                        <Link href={`/my-roadmaps/${roadmap.id}`} key={roadmap.id} className="group">
+                           <RoadmapCard roadmap={roadmap} />
+                        </Link>
                     ))}
                 </div>
             )}

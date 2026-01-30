@@ -105,7 +105,7 @@ export function LoginForm() {
                       <Input
                         placeholder="you@example.com"
                         {...field}
-                        autoComplete="email"
+                        autoComplete="username"
                       />
                     </FormControl>
                     <FormMessage />
@@ -133,7 +133,7 @@ export function LoginForm() {
                       <Input
                         placeholder="123456"
                         {...field}
-                        autoComplete="one-time-code"
+                        autoComplete="off"
                         inputMode="numeric"
                       />
                     </FormControl>

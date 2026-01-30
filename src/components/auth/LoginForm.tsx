@@ -51,21 +51,28 @@ export function LoginForm() {
       });
       router.push('/');
     } catch (error) {
-      if (error instanceof FirebaseError && error.code === 'auth/unauthorized-domain') {
-        toast({
-          variant: 'destructive',
-          title: 'Unauthorized Domain',
-          description:
-            `This app's domain (${window.location.hostname}) is not authorized for authentication. Please go to the Firebase console and add it to the list of authorized domains in the Authentication > Settings page.`,
-        });
-      } else {
-        console.error('Error signing in with Google: ', error);
-        toast({
-          variant: 'destructive',
-          title: 'Login Failed',
-          description: 'Could not sign in with Google. Please try again.',
-        });
+      if (error instanceof FirebaseError) {
+        if (error.code === 'auth/popup-closed-by-user') {
+          // Silently ignore this error as it's a user action (closing the popup)
+          return;
+        }
+        if (error.code === 'auth/unauthorized-domain') {
+          toast({
+            variant: 'destructive',
+            title: 'Unauthorized Domain',
+            description: `This app's domain (${window.location.hostname}) is not authorized for authentication. Please go to the Firebase console and add it to the list of authorized domains in the Authentication > Settings page.`,
+          });
+          return; // Stop execution after showing the toast
+        }
       }
+
+      // For all other errors
+      console.error('Error signing in with Google: ', error);
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'Could not sign in with Google. Please try again.',
+      });
     }
   };
 

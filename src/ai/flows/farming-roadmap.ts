@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const FarmingRoadmapInputSchema = z.object({
+const FarmingRoadmapInputSchema = z.object({
   cropName: z.string().describe('The name of the crop to be cultivated.'),
   plotSize: z.string().describe('The size of the farming plot, e.g., "2 acres".'),
   location: z.string().describe('The district and state for farming, e.g., "Nashik, Maharashtra".'),
@@ -28,7 +28,7 @@ const RoadmapStepSchema = z.object({
   })).describe('A list of tasks to be performed during this stage.')
 });
 
-export const FarmingRoadmapOutputSchema = z.object({
+const FarmingRoadmapOutputSchema = z.object({
   roadmap: z.array(RoadmapStepSchema).describe('A full, step-by-step roadmap for the crop lifecycle.'),
 });
 export type FarmingRoadmapOutput = z.infer<typeof FarmingRoadmapOutputSchema>;

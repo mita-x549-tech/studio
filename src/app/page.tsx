@@ -7,6 +7,7 @@ import {
   BarChart3,
   Landmark,
   ArrowRight,
+  BookOpen,
 } from 'lucide-react';
 import { FeatureCard } from '@/components/FeatureCard';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -77,13 +78,23 @@ export default function Home() {
             KishaanGuide provides smart, data-driven insights to help you grow
             more, save more, and thrive.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-8">
+          <div className="flex flex-wrap justify-center gap-4 mt-8">
             <Button
               asChild
               size="lg"
             >
               <Link href="/farming-guide">
                 Start Farming <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white text-white bg-transparent hover:bg-white hover:text-accent-foreground"
+            >
+              <Link href="/my-roadmaps">
+                <BookOpen className="mr-2 h-5 w-5" /> My Guides
               </Link>
             </Button>
             <Button

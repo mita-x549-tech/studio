@@ -102,7 +102,11 @@ export function LoginForm() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="you@example.com" {...field} />
+                      <Input
+                        placeholder="you@example.com"
+                        {...field}
+                        autoComplete="email"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -126,7 +130,12 @@ export function LoginForm() {
                   <FormItem>
                     <FormLabel>One-Time Password</FormLabel>
                     <FormControl>
-                      <Input placeholder="123456" {...field} />
+                      <Input
+                        placeholder="123456"
+                        {...field}
+                        autoComplete="one-time-code"
+                        inputMode="numeric"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

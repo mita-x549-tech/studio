@@ -82,7 +82,7 @@ export default function Home() {
               asChild
               size="lg"
             >
-              <Link href="/crop-advisor">
+              <Link href="/farming-guide">
                 Start Farming <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
